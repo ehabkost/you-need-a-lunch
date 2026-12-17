@@ -104,7 +104,12 @@ involves the migration target.
   `goal_overall_funded` and `goal_overall_left` count money *assigned* to the category, not its
   balance: spending or a transfer out of the category does not reduce them. So a goal can show a
   large "To Go" while the balance is already funded. When a goal is finished, set
-  `goal_target` to what is still needed, or clear it.
+  `goal_target` to what is still needed, or clear it. YNAB's help article "How to Use Targets"
+  (support.ynab.com, `how-to-use-targets-rk5kkI9ks`) confirms: on the web, the cadence is chosen
+  when the target is created (Weekly, Monthly, Yearly, or Custom), and "if you don't want a
+  target to repeat, choose the custom option". "Set aside another..." prompts for the whole
+  amount each period; "Refill up to..." asks only to replace what was spent or unassigned.
+  Targets are edited or deleted in the app (Edit Target, Delete Target), not through the API.
 - **Internal categories** (`internal: true`): "Inflow: Ready to Assign", "Starting Balance",
   etc. need special handling, and the `internal` flag on *groups* is unreliable - see
   `docs/ynab-quirks.md` before filtering on it.
