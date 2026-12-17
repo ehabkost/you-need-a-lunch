@@ -85,6 +85,15 @@ involves the migration target.
   create transactions yourself, set your own unique `import_id` (max 36 chars, `maxLength` in
   the spec for create and update-by-`import_id`; an existing `import_id` can't be changed) so re-runs
   dedupe instead of duplicating.
+- **Transfers carry categories** (checked live 2026-12-16): a transfer is a pair of transactions
+  with `transfer_account_id` set, and the outflow side can have a `category_id`. Transfers to
+  off-budget accounts (Questrade, RRSP, RESP, Lambda, spousal RRSP) are no exception: 209 of the
+  210 on-budget-to-off-budget transfers in the budget have a category (e.g. "BRL", "RRSP Edu
+  2026"). Put the category on the outflow and the category balance drops by that amount, so the
+  money you set aside for an RRSP or RESP contribution is used up with the transfer. Do not
+  adjust the category balance by hand. Mirror inflows carry no category. Set it with
+  `PUT /transactions/{id}` and `{"category_id": ...}` (the transfer stays linked). Check after
+  writing: `GET /categories` shows the new balance.
 - **Internal categories** (`internal: true`): "Inflow: Ready to Assign", "Starting Balance",
   etc. need special handling, and the `internal` flag on *groups* is unreliable - see
   `docs/ynab-quirks.md` before filtering on it.
