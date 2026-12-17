@@ -94,6 +94,17 @@ involves the migration target.
   adjust the category balance by hand. Mirror inflows carry no category. Set it with
   `PUT /transactions/{id}` and `{"category_id": ...}` (the transfer stays linked). Check after
   writing: `GET /categories` shows the new balance.
+- **Category goals** (checked in `docs/ynab-openapi.yaml`, 2026-12-16): the API only writes
+  three goal fields, `goal_target`, `goal_target_date` and `goal_needs_whole_amount`, through
+  `PATCH /categories/{id}` (`SaveCategory`). `goal_cadence` and `goal_cadence_frequency` are
+  read-only here, so a repeat setting can only be changed in the YNAB app. Cadence `13` means
+  yearly and repeats; `0` means none. A one-year category such as "RRSP Edu 2026" needs cadence 0.
+  `goal_type` `NEED` ("Plan Your Spending") with `goal_needs_whole_amount` `true` asks for the
+  full target again each period ("Set Aside"); `false` uses the previous month's funding ("Refill").
+  `goal_overall_funded` and `goal_overall_left` count money *assigned* to the category, not its
+  balance: spending or a transfer out of the category does not reduce them. So a goal can show a
+  large "To Go" while the balance is already funded. When a goal is finished, set
+  `goal_target` to what is still needed, or clear it.
 - **Internal categories** (`internal: true`): "Inflow: Ready to Assign", "Starting Balance",
   etc. need special handling, and the `internal` flag on *groups* is unreliable - see
   `docs/ynab-quirks.md` before filtering on it.
